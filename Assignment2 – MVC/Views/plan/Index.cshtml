@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Assignment2_mvc.Models.Plan>
+
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<h1>Gym Plans</h1>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Duration (Days)</th>
+                <th>Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var plan in Model)
+            {
+                <tr>
+                    <td>@plan.Name</td>
+                    <td>@plan.Description</td>
+                    <td>@plan.DurationDays</td>
+                    <td>@plan.Price</td>
+                    <td>@(plan.IsActive ? "Active" : "Inactive")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No plans yet</p>
+}
